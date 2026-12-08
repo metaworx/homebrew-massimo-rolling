@@ -8,9 +8,9 @@
 class MassimoNightly < Formula
   desc "Server for eQ-3 MAX! Cube heating systems: API, web UI, the Cube proxy"
   homepage "https://github.com/metaworx/massimo"
-  url "https://github.com/metaworx/massimo/archive/9756f9ad45fc91497bdd72b2cf02fa285616e0b8.tar.gz"
-  sha256 "f7ebfc1a05b4fd2913ea663fc93a08ed588c8df9486f4bfe91be4197724591d3"
-  version "0.16.0-alpha.1-1688-g9756f9ad"
+  url "https://github.com/metaworx/massimo/archive/26dc9fa576bdf5c6073a35df9c3b1377dae111c3.tar.gz"
+  sha256 "fb6661b0e7e44128a5a64465170264acb832733f8b1e2838c1ceea6da3549540"
+  version "0.16.0-alpha.1-1722-g26dc9fa5"
   license "AGPL-3.0-or-later"
   head "https://github.com/metaworx/massimo.git", branch: "main"
 
