@@ -8,9 +8,9 @@
 class MassimoNightly < Formula
   desc "Server for eQ-3 MAX! Cube heating systems: API, web UI, the Cube proxy"
   homepage "https://github.com/metaworx/massimo"
-  url "https://github.com/metaworx/massimo/archive/f9bc7db4d527b629b096f991b29cf51fb813b0e7.tar.gz"
-  sha256 "f52c2aa4cf72b8a213de7fc621c40f913b62cdfa3034418ae93d83d9d083bfc6"
-  version "0.20.0-0.dev-5242-gf9bc7db4d"
+  url "https://github.com/metaworx/massimo/archive/cc321cca049e6185e5277c1ba87ec841563c9cbd.tar.gz"
+  sha256 "9809593167cf75267201d317fde8289a331cb685d502ac41c3caaefbe27a0e41"
+  version "0.21.0-0.dev-5615-gcc321cca0"
   license "AGPL-3.0-or-later"
   head "https://github.com/metaworx/massimo.git", branch: "main"
 
@@ -28,9 +28,22 @@ class MassimoNightly < Formula
     # runs brew upgrade.
     (share/"massimo").mkpath
     (share/"massimo"/"packaged").write "brew\nbrew upgrade massimo-nightly\nbrew uninstall massimo-nightly\n"
-    template = (buildpath/"packaging/env.template").read
-    template = template.sub("MASSIMO_LOG=/var/log/massimo/serve.log",
-                            "# The log is #{var}/log/massimo/serve.log: the service passes -log; no MASSIMO_LOG here.")
+    template = (buildpath/"packaging/env.template").read(encoding: "UTF-8")
+    # The template is written for massimo install; say here what a Mac with
+    # Homebrew has instead. Each first string stands in packaging/env.template
+    # (packaging/homebrew_render_test.go).
+    [
+      ["MASSIMO_LOG=/var/log/massimo/serve.log",
+       "# The log is #{var}/log/massimo/serve.log: the service passes -log; no MASSIMO_LOG here."],
+      ["Readable only by the user _massimo.",
+       "Readable only by the user who installed it."],
+      ["made with massimo user add or in the web UI closes the API as well.",
+       "made with massimo -data #{var}/massimo user add or in the web UI\n# closes the API as well."],
+      ["# Lets the owner reboot this computer from the web UI (☰ → Maintenance);\n# Linux and macOS also need the root helper of\n# `sudo massimo install -reboot-helper`. on, true, yes, 1 or enabled\n# switch it on, off, false, no, 0, disabled or nothing off, in any case:\n# MASSIMO_REBOOT=on\n#\n",
+       "# MASSIMO_REBOOT, the web UI's reboot of the computer, does nothing under\n# Homebrew. Where a setting is a switch, on, true, yes, 1 or enabled switch\n# it on, off, false, no, 0, disabled or nothing off, in any case.\n#\n"],
+      [" (massimo install -plain-http)", ""],
+      [" (massimo\n# install -local-names),", ",\n#"],
+    ].each { |from, to| template = template.sub(from) { to } }
     (share/"massimo"/"env.template").write template
   end
 
