@@ -8,9 +8,9 @@
 class MassimoNightly < Formula
   desc "Server for eQ-3 MAX! Cube heating systems: API, web UI, the Cube proxy"
   homepage "https://github.com/metaworx/massimo"
-  url "https://github.com/metaworx/massimo/archive/e9272ab7d304a5a050f0838242ed5c46b9a19591.tar.gz"
-  sha256 "069819879a7bf4c05cffa6c8e2f4c02915a05c0ed7d27f9887602b8148a0fd6a"
-  version "0.21.0-0.dev-6469-ge9272ab7d"
+  url "https://github.com/metaworx/massimo/archive/3e2883584b5d08860cbe4f837db983fb0f440988.tar.gz"
+  sha256 "985e0034ee84a2963113dd2ce65131babb6552b27e7b7c842a62bdbfe9f2376e"
+  version "0.22.0-0.dev-6693-g3e2883584"
   license "AGPL-3.0-or-later"
   head "https://github.com/metaworx/massimo.git", branch: "main"
 
@@ -39,10 +39,10 @@ class MassimoNightly < Formula
        "Readable only by the user who installed it."],
       ["made with massimo user add or in the web UI closes the API as well.",
        "made with massimo -data #{var}/massimo user add or in the web UI\n# closes the API as well."],
-      ["# Lets the owner reboot this computer from the web UI (☰ → Maintenance);\n# Linux and macOS also need the root helper of\n# `sudo massimo install -reboot-helper`. on, true, yes, 1 or enabled\n# switch it on, off, false, no, 0, disabled or nothing off, in any case:\n# MASSIMO_REBOOT=on\n#\n",
+      ["# Lets the owner reboot this computer from the web UI (☰ → Maintenance);\n# Linux and macOS also need the root helper of\n# `sudo massimo service install -reboot-helper`. on, true, yes, 1 or enabled\n# switch it on, off, false, no, 0, disabled or nothing off, in any case:\n# MASSIMO_REBOOT=on\n#\n",
        "# MASSIMO_REBOOT, the web UI's reboot of the computer, does nothing under\n# Homebrew. Where a setting is a switch, on, true, yes, 1 or enabled switch\n# it on, off, false, no, 0, disabled or nothing off, in any case.\n#\n"],
-      [" (massimo install -plain-http)", ""],
-      [" (massimo\n# install -local-names),", ",\n#"],
+      [" (massimo service install -plain-http)", ""],
+      [" (massimo\n# service install -local-names),", ",\n#"],
     ].each { |from, to| template = template.sub(from) { to } }
     (share/"massimo"/"env.template").write template
   end
